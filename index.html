@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>افغان‌ناو - تازه ترین اخبار افغانستان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a6c;
+            --secondary: #e63946;
+            --accent: #f4a261;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.8;
+            direction: rtl;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d1b36 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .date-time {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin-top: 1rem;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a.active {
+            color: var(--accent);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1516855154406-b7d0e8e4b96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Breaking News */
+        .breaking-news {
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .breaking-news-content {
+            display: flex;
+            align-items: center;
+        }
+
+        .breaking-label {
+            background-color: var(--dark);
+            padding: 0.3rem 1rem;
+            border-radius: 4px;
+            margin-left: 1rem;
+            font-weight: 700;
+        }
+
+        .breaking-text {
+            flex: 1;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .featured-articles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .article-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .article-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .article-excerpt {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .article-meta-small {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Article Introduction */
+        .article-intro {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+
+        .article-intro h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .article-intro p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-intro a {
+            color: var(--secondary);
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .article-intro a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-widget {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .widget-title {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+            font-size: 1.3rem;
+        }
+
+        .trending-list {
+            list-style: none;
+        }
+
+        .trending-item {
+            display: flex;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .trending-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .trending-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray);
+            margin-left: 1rem;
+            min-width: 30px;
+        }
+
+        .trending-content h4 {
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .trending-content a {
+            color: var(--dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .trending-content a:hover {
+            color: var(--secondary);
+        }
+
+        .trending-meta {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .category-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .category-item a {
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            transition: color 0.3s;
+        }
+
+        .category-item a:hover {
+            color: var(--secondary);
+        }
+
+        .category-count {
+            background: var(--light-gray);
+            color: var(--gray);
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d1b36 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin: 4rem 0;
+            border-radius: 10px;
+        }
+
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            font-size: 1rem;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        .newsletter-button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 2rem;
+            border-radius: 5px 0 0 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        .newsletter-button:hover {
+            background: #e6893e;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.7rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #b0b7c3;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b7c3;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-articles {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 5px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-button {
+                border-radius: 5px;
+                padding: 1rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-newspaper"></i></div>
+                    <div class="logo-text">افغان‌<span>ناو</span></div>
+                </div>
+                <div class="date-time">پنجشنبه، ۲۶ اسد ۱۴۰۲ | ۱۴:۳۰</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">صفحه اصلی</a></li>
+                    <li><a href="#">سیاست</a></li>
+                    <li><a href="#">اقتصاد</a></li>
+                    <li><a href="#">تکنالوجی</a></li>
+                    <li><a href="#">صحتمندی</a></li>
+                    <li><a href="#">سرگرمی</a></li>
+                    <li><a href="#">ورزش</a></li>
+                    <li><a href="#">نظریات</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breaking News -->
+    <section class="breaking-news">
+        <div class="container">
+            <div class="breaking-news-content">
+                <div class="breaking-label">خبر فوری</div>
+                <div class="breaking-text">کنفرانس بین المللی در مورد افغانستان در دوحه آغاز شد؛ نمایندگان بیش از ۲۰ کشور و سازمان بین المللی شرکت دارند</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>تحول دیجیتالی و تأثیر آن بر اقتصاد افغانستان</h1>
+                <p>چگونه نوآوری تکنالوژیکی رشد بی‌سابقه را ایجاد کرده و فرصت‌های جدیدی در سراسر کشور به وجود آورده است</p>
+                <div class="article-meta">
+                    <span><i class="far fa-user"></i> نوشته: احمد رحمانی</span>
+                    <span><i class="far fa-clock"></i> زمان مطالعه: ۵ دقیقه</span>
+                    <span><i class="far fa-eye"></i> ۱۲,۴۵۸ بازدید</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Article Introduction -->
+        <section class="article-intro">
+            <h2>افغانستان در مسیر تحول دیجیتالی</h2>
+            <p>در یک تحلیل انحصاری توسط <a href="http://www.afghannow.net/">افغان‌ناو</a>، سفر تحول دیجیتالی افغانستان پیشرفت قابل توجهی را نشان می‌دهد زیرا این کشور خود را به عنوان یک مرکز تکنالوژی منطقه‌ای قرار می‌دهد. ابتکارات دولت در ترکیب با نوآوری بخش خصوصی یک اکوسیستم حاصلخیز برای رشد اقتصادی و پیشرفت تکنالوژیکی ایجاد می‌کند.</p>
+            <p>با وجود چالش‌ها، افغانستان شاهد رشد سریع در پذیرش تکنالوژی دیجیتال در میان جمعیت خود است. این تحول نه تنها رشد اقتصادی را تقویت می‌کند، بلکه کیفیت زندگی را برای افغان‌ها در سراسر کشور بهبود می‌بخشد.</p>
+        </section>
+
+        <div class="main-content">
+            <!-- Featured Articles -->
+            <div class="content-primary">
+                <div class="featured-articles">
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1516855154406-b7d0e8e4b96c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="اقتصاد افغانستان" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">اقتصاد</span>
+                            <h3 class="article-title">رشد بخش خصوصی افغانستان علی رغم چالش‌ها</h3>
+                            <p class="article-excerpt">کارآفرینان افغان با نوآوری در برابر مشکلات اقتصادی مقاومت می‌کنند و کسب و کارهای جدید ایجاد می‌کنند.</p>
+                            <div class="article-meta-small">
+                                <span>نویسنده: زهرا حسینی</span>
+                                <span>۳ ساعت قبل</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="تکنالوجی" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">تکنالوجی</span>
+                            <h3 class="article-title">دسترسی به انترنت در ولایات افغانستان بهبود می‌یابد</h3>
+                            <p class="article-excerpt">پروژه‌های جدید زیرساختی باعث افزایش دسترسی به انترنت در مناطق روستایی شده است.</p>
+                            <div class="article-meta-small">
+                                <span>نویسنده: علی احمدی</span>
+                                <span>۵ ساعت قبل</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18861754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="تعلیم و تربیه" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">تعلیم و تربیه</span>
+                            <h3 class="article-title">برنامه جدید سوادآموزی دیجیتال برای مکاتب افغانستان</h3>
+                            <p class="article-excerpt">ابتکار دولت برای کاهش شکاف دیجیتالی و آماده ساختن محصلان برای بازار کار آینده.</p>
+                            <div class="article-meta-small">
+                                <span>نویسنده: ثناء کریمی</span>
+                                <span>دیروز</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1551524164-6caac0541f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="زراعت" class="article-image">
+                        <div class="article-content">
+                            <span class="article-category">زراعت</span>
+                            <h3 class="article-title">تکنالوژی جدید در بخش زراعت افغانستان</h3>
+                            <p class="article-excerpt">روش‌های مدرن کشاورزی باعث افزایش تولید و درآمد زارعین افغان شده است.</p>
+                            <div class="article-meta-small">
+                                <span>نویسنده: محمد داود</span>
+                                <span>دیروز</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">مطالب داغ</h3>
+                    <ul class="trending-list">
+                        <li class="trending-item">
+                            <div class="trending-number">۱</div>
+                            <div class="trending-content">
+                                <h4><a href="#">بسته جدید اقتصادی برای تقویت سرمایه‌گذاری‌های دیجیتالی</a></h4>
+                                <div class="trending-meta">اقتصاد • ۲,۴۵۸ بازدید</div>
+                            </div>
+                        </li>
+                        <li class="trending-item">
+                            <div class="trending-number">۲</div>
+                            <div class="trending-content">
+                                <h4><a href="#">پوشش شبکه 4G به ولایات جدید گسترش یافت</a></h4>
+                                <div class="trending-meta">تکنالوجی • ۱,۸۹۲ بازدید</div>
+                            </div>
+                        </li>
+                        <li class="trending-item">
+                            <div class="trending-number">۳</div>
+                            <div class="trending-content">
+                                <h4><a href="#">مجوزهای بانکداری دیجیتال به پنج کنسورتیوم اعطا شد</a></h4>
+                                <div class="trending-meta">مالی • ۱,۷۴۵ بازدید</div>
+                            </div>
+                        </li>
+                        <li class="trending-item">
+                            <div class="trending-number">۴</div>
+                            <div class="trending-content">
+                                <h4><a href="#">استارت‌آپ‌های افغان رکورد سرمایه‌گذاری در سه ماهه دوم را ثبت کردند</a></h4>
+                                <div class="trending-meta">کارآفرینی • ۱,۵۲۳ بازدید</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">دسته‌بندی‌ها</h3>
+                    <ul class="category-list">
+                        <li class="category-item">
+                            <a href="#">سیاست <span class="category-count">۴۲</span></a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#">اقتصاد <span class="category-count">۳۸</span></a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#">تکنالوجی <span class="category-count">۲۹</span></a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#">صحتمندی <span class="category-count">۲۴</span></a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#">سرگرمی <span class="category-count">۱۹</span></a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#">ورزش <span class="category-count">۱۶</span></a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">درباره افغان‌ناو</h3>
+                    <p>افغان‌ناو پلتفرم پیشرو خبری دیجیتال در کشور است که پوشش دقیق، به موقع و جامع از امور افغانستان و رویدادهای جهانی که برای افغان‌ها مهم است را ارائه می‌دهد.</p>
+                    <p>تأسیس شده در ۱۳۸۴، ما به یکی از معتبرترین منابع خبر و تحلیل در منطقه تبدیل شده‌ایم.</p>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <h2>با خلاصه روزانه ما به روز بمانید</h2>
+            <p>در خبرنامه ما مشترک شوید و آخرین اخبار، بینش‌ها و تحلیلها را هر صبح مستقیماً در صندوق ورودی خود دریافت کنید.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="آدرس ایمیل خود را وارد کنید" required>
+                <button type="submit" class="newsletter-button">اشتراک</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>افغان‌ناو</h3>
+                    <p>منبع معتبر شما برای پوشش خبری دقیق، به موقع و جامع از افغانستان و سراسر جهان.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>لینک‌های سریع</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">صفحه اصلی</a></li>
+                        <li><a href="#">درباره ما</a></li>
+                        <li><a href="#">تماس با ما</a></li>
+                        <li><a href="#">فرصت‌های شغلی</a></li>
+                        <li><a href="#">تبلیغات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>دسته‌بندی‌ها</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">سیاست</a></li>
+                        <li><a href="#">اقتصاد</a></li>
+                        <li><a href="#">تکنالوجی</a></li>
+                        <li><a href="#">صحتمندی</a></li>
+                        <li><a href="#">سرگرمی</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>اطلاعات تماس</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> دفتر مرکزی افغان‌ناو، کابل</li>
+                        <li><i class="fas fa-phone"></i> ۰۷۰۰ ۱۲۳ ۴۵۶</li>
+                        <li><i class="fas fa-envelope"></i> info@afghannow.net</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; ۱۴۰۲ افغان‌ناو. تمامی حقوق محفوظ است.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('fa-IR', options);
+            const timeString = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false });
+            
+            document.querySelector('.date-time').textContent = `${dateString} | ${timeString}`;
+        }
+        
+        // Update initially and then every minute
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
+    </script>
+</body>
+</html>
